@@ -1,3 +1,4 @@
+import AdventBanner from "@/components/AdventBanner";
 import HeroSection from "@/components/HeroSection";
 import { StaticContent } from "@/components/StaticContent";
 import { Metadata } from "next";
@@ -60,9 +61,12 @@ export async function generateMetadata(): Promise<Metadata> {
     },
   };
 }
-export default function Home() {
+export default async function Home() {
+  const locale = await getLocale();
+
   return (
     <main>
+      {locale === "en" && <AdventBanner />}
       <HeroSection />
 
       {/* 静态内容区域，利于 SEO */}
